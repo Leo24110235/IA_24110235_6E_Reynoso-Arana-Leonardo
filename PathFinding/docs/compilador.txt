@@ -1,0 +1,3 @@
+PS C:\Users\alexr\Desktop\CETI\ING Mecatronica\6 Semestre\IA\PathFinding> .\make_pikachu.exe
+
+mingw32-make run

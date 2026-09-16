@@ -1,0 +1,13 @@
+nombre=Pikachu
+hambre=80
+animo=80
+energia=80
+aseo=80
+salud=100
+etapa=Huevo
+estado=Normal
+muerto=0
+contadorJuego=0
+tiempoTranscurrido=0.0
+cooldownCurar=0.0
+ultimaActualizacion=0

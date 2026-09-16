@@ -1,0 +1,67 @@
+@startuml
+skinparam state {
+  BackgroundColor White
+  BorderColor Black
+  FontName Arial
+}
+
+[*] --> Huevo : Inicio del Juego
+
+state Huevo {
+  Huevo : Imagen: Huevo.png
+}
+
+Huevo --> Pichu_Normal : e_Eclosionar / Tiempo transcurrido
+
+state "Pichu" as Pichu {
+  state Pichu_Normal : Imagen: pichu_normal.png
+  state Pichu_Feliz : Imagen: pichu_feliz.png
+  state Pichu_Enfermo : Imagen: pichu_enfermo.png
+  
+  Pichu_Normal --> Pichu_Feliz : e_Alimentar / e_Jugar [Salud > 0]
+  Pichu_Feliz --> Pichu_Normal : e_TiempoPass [Felicidad baja]
+  Pichu_Normal --> Pichu_Enfermo : e_Negligencia [Hambre o Sueño max]
+  Pichu_Enfermo --> Pichu_Normal : e_Curar [Salud recuperada]
+}
+
+Pichu_Normal --> Pikachu_Normal : e_Evolucionar [Nivel/Experiencia alcanzada]
+
+state "Pikachu" as Pikachu {
+  state Pikachu_Normal : Imagen: pikachu_normal.png
+  state Pikachu_Feliz : Imagen: pikachu_feliz.png
+  state Pikachu_Enfermo : Imagen: pikachu_enfermo.png
+  
+  Pikachu_Normal --> Pikachu_Feliz : e_Alimentar / e_Jugar [Salud > 0]
+  Pikachu_Feliz --> Pikachu_Normal : e_TiempoPass [Felicidad baja]
+  Pikachu_Normal --> Pikachu_Enfermo : e_Negligencia [Hambre o Sueño max]
+  Pikachu_Enfermo --> Pikachu_Normal : e_Curar [Salud recuperada]
+}
+
+Pikachu_Normal --> Raychu_Normal : e_Evolucionar [Piedra Trueno / Nivel max]
+
+state "Raychu" as Raychu {
+  state Raychu_Normal : Imagen: raychu_normal.png
+  state Raychu_Feliz : Imagen: raychu_feliz.png
+  state Raychu_Enfermo : Imagen: raychu_enfermo.png
+  
+  Raychu_Normal --> Raychu_Feliz : e_Alimentar / e_Jugar [Salud > 0]
+  Raychu_Feliz --> Raychu_Normal : e_TiempoPass [Felicidad baja]
+  Raychu_Normal --> Raychu_Enfermo : e_Negligencia [Hambre o Sueño max]
+  Raychu_Enfermo --> Raychu_Normal : e_Curar [Salud recuperada]
+}
+
+state "Estado Final" as Muerto {
+  state Muerto_Pichu : pichu_muerto.png
+  state Muerto_Pikachu : pikachu_muerto.png
+  state Muerto_Raychu : raychu_muerto.png
+}
+
+Pichu_Enfermo --> Muerto_Pichu : e_SinSalud [Salud == 0]
+Pikachu_Enfermo --> Muerto_Pikachu : e_SinSalud [Salud == 0]
+Raychu_Enfermo --> Muerto_Raychu : e_SinSalud [Salud == 0]
+
+Muerto_Pichu --> [*]
+Muerto_Pikachu --> [*]
+Muerto_Raychu --> [*]
+
+@enduml
