@@ -293,8 +293,9 @@ namespace {
         return t;
     }
 
-    bool isInside(const sf::FloatRect& rect, const sf::Vector2i& mousePos) {
-        return rect.contains(sf::Vector2f(static_cast<float>(mousePos.x), static_cast<float>(mousePos.y)));
+    bool isInside(const sf::RenderWindow& window, const sf::FloatRect& rect, const sf::Vector2i& mousePos) {
+        const sf::Vector2f mousePosition = window.mapPixelToCoords(mousePos, window.getDefaultView());
+        return rect.contains(mousePosition);
     }
 
     std::string wrapInputText(const std::string& rawText, const sf::Font& font, unsigned int size, float maxWidth) {
@@ -750,9 +751,9 @@ int main() {
 
                 if (const auto* pressed = event->getIf<sf::Event::MouseButtonPressed>()) {
                     sf::Vector2i pos = pressed->position;
-                    if (isInside(textBoxRect, pos)) {
+                    if (isInside(window, textBoxRect, pos)) {
                         textFocused = true;
-                    } else if (isInside(buttonRect, pos)) {
+                    } else if (isInside(window, buttonRect, pos)) {
                         textFocused = false;
                         auto newRules = parseInput(inputText);
                         std::map<std::string, std::string> atomMap;
@@ -776,7 +777,7 @@ int main() {
                 }
 
                 if (const auto* wheel = event->getIf<sf::Event::MouseWheelScrolled>()) {
-                    if (isInside(textBoxRect, wheel->position)) {
+                    if (isInside(window, textBoxRect, wheel->position)) {
                         std::vector<std::string> lines = wrapTextToLines(inputText, font, 28U, textBoxRect.size.x - 30.0f);
                         float lineHeight = 32.0f;
                         float maxScroll = std::max(0.0f, static_cast<float>(lines.size()) * lineHeight - (textBoxRect.size.y - 20.0f));
@@ -785,7 +786,7 @@ int main() {
                         if (inputScrollY > maxScroll) inputScrollY = maxScroll;
                     }
 
-                    if (isInside(treeRect, wheel->position)) {
+                    if (isInside(window, treeRect, wheel->position)) {
                         const bool shiftHeld = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift)
                             || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::RShift);
                         if (wheel->wheel == sf::Mouse::Wheel::Horizontal || shiftHeld) {
